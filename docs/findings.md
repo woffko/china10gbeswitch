@@ -76,7 +76,8 @@ All of them are covered in h6.
 - The cable test names a text the language table does not have
   (`lblCopperMismatch`, the table has `lblCopperMisMatch`), as do two LLDP
   texts and one password error. The vendor pages show a message box and
-  "undefined" for them, h6 shows the bare `lang(...)` text.
+  "undefined" for them, h6 shows the bare `lang(...)` text, and h7 adds the
+  four entries to both language tables.
 - The DoS page calls a script function that no file defines.
 - The image page shows "Size undefined Bytes" for the second image on a
   single-image unit.

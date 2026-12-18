@@ -27,8 +27,9 @@ additions.*
    about 119 kB), a stricter SSH configuration, own TLS and SSH keys made on
    the unit, own service passwords, HTTPS only, and without telnet. The
    kernel and the vendor programs stay as they are. Six versions (h1 to h6)
-   were built: h1 was tried from RAM over the serial console, h2 to h6 were
-   written to flash ([docs/hardened-image.md](docs/hardened-image.md)).
+   ran on the unit: h1 from RAM over the serial console, h2 to h6 from
+   flash. h7, a display fix, is built and tested but not flashed
+   ([docs/hardened-image.md](docs/hardened-image.md)).
 3. **Port features the vendor interface lacks**: 5G in the speed list,
    master/slave choice and the offered speeds per port (this fixed a link
    that came up at 1G only against an Intel X710), PHY temperatures and the

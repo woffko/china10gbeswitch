@@ -15,6 +15,7 @@ handler keeps the speed it was given, as text, and knows no 5G.
     /__ctl?reset=1        forget the log and the saved choices
     /__ctl?soc=N          temperature of the switch chip, -1 for none
     /__data?cmd=NAME      (POST, JSON body) the answer to "get" command NAME
+    /__file/PATH          a file of the web tree as it is (the CGI programs too)
                           from now on; test_eval.js gives the pages hostile data
 """
 import json
@@ -113,6 +114,12 @@ class Handler(BaseHTTPRequestHandler):
             if "soc" in query:
                 STATE["soc"] = int(query["soc"][0])
             return self.send("{}")
+        if url.path.startswith("/__file/"):
+            path = os.path.normpath(os.path.join(WEBROOT, url.path[len("/__file/"):]))
+            if not path.startswith(WEBROOT + os.sep) or not os.path.isfile(path):
+                return self.send("not found", "text/plain", 404)
+            with open(path, "rb") as f:
+                return self.send(f.read(), "application/octet-stream")
         if url.path == "/cgi/get.cgi":
             cmd = query.get("cmd", [""])[0]
             STATE["log"].append({"method": "GET", "cmd": cmd, "query": url.query})

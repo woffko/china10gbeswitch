@@ -201,8 +201,28 @@ SHOW_OLD = (b"function show(txt)\n{\n  if (IsUndefOrNull(txt))\n    return '';\n
 SHOW_NEW = (b"function show(txt)\n{\n  var swgText;\n\n  if (IsUndefOrNull(txt))\n    return '';\n\n"
             b"  swgText = swgLang(txt);\n  if (swgText !== null)\n    return swgText;\n"
             b"  return swgEscape(txt).replace(/ /g, '&nbsp;');\n}\n")
+# Texts the vendor programs name and the language tables do not have (the
+# cable test result "impedance mismatch" is spelled lblCopperMisMatch in the
+# tables; the two LLDP-MED texts and the password error have no entry at
+# all). The pages showed a message box and "undefined" for them.
+def language_edits(mismatch, auto, manual, old_password):
+    def entry(name, text):
+        return b'  ' + name + b':"' + text.encode("utf-8") + b'",\n'
+    return [(b"lang_diag: {\n", b"lang_diag: {\n" + entry(b"lblCopperMismatch", mismatch)),
+            (b"lang_lldp: {\n", b"lang_lldp: {\n" + entry(b"lblAuto", auto)
+             + entry(b"lblManual", manual)),
+            (b"lang_sys:{\n", b"lang_sys:{\n" + entry(b"errInavlidOldPassword", old_password))]
+
+
 FORGET_PASSWORD = b'document.cookie = "password=; expires=Thu, 01 Jan 1970 00:00:00 GMT";\n'
 SCRIPT_EDITS = {
+    "home/web/lang/defLang_en.js": (
+        "four texts the programs name and the table lacked",
+        language_edits("Impedance Mismatch", "Auto", "Manual", "The old password is not correct.")),
+    "home/web/lang/defLang_cn.js": (
+        "four texts the programs name and the table lacked",
+        language_edits("\u963b\u6297\u4e0d\u5339\u914d", "\u81ea\u52a8", "\u624b\u52a8",
+                       "\u65e7\u5bc6\u7801\u4e0d\u6b63\u786e\u3002")),
     "home/web/js/utility.js": ("str2var() and show() without eval()",
                                [(STR2VAR_OLD, b"@EVAL@"), (SHOW_OLD, SHOW_NEW)]),
     "home/web/js/login.js": ("str2var() without eval()", [(STR2VAR_OLD, b"@EVAL@")]),
@@ -501,7 +521,7 @@ def main():
     ap.add_argument("--stock", required=True)
     ap.add_argument("--cc", required=True)
     ap.add_argument("--out", default=os.path.join(PROJECT, "build"))
-    ap.add_argument("--version-tag", default="3.5.0.10-h6")
+    ap.add_argument("--version-tag", default="3.5.0.10-h7")
     ap.add_argument("--keep-http", action="store_true",
                     help="leave HTTP on by default (HTTPS is switched on as well)")
     ap.add_argument("--time", type=int, default=int(time.time()))

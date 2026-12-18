@@ -52,6 +52,7 @@ unpacks both images on its own and lists every difference.
 | h4 | 2026-12-17 | 5G, master/slave, offers per port | flash |
 | h5 | 2026-12-17 | temperatures | flash; this image went to the second review |
 | h6 | 2026-12-18 | fixes after the second review, reproducible build | flash, running |
+| h7 | 2026-12-18 | four language entries the vendor tables lack (cable test result, two LLDP-MED texts, a password error) | built and tested, not flashed |
 
 ## Build
 
@@ -110,8 +111,10 @@ the loader, YMODEM); `tools/ro/` has helpers that can only read.
   over the code added for h6: 35 deliberate defects, all caught.
 - `tests/web/`: the vendor pages in headless Chromium against a mock
   switch (`mock.py`). `test_eval.js` uses the vendor scripts as the
-  yardstick: 7055 comparisons give the same value with and without `eval()`, and
-  hostile texts run in the vendor pages and not in the new ones.
+  yardstick: about 7200 comparisons give the same value with and without
+  `eval()`, hostile texts run in the vendor pages and not in the new ones,
+  and every text name inside the vendor programs has an entry in the
+  language table.
 - `QEMU_MIPS=<qemu-mips-static> tests/emu/run.sh IMAGE DIR`: unpacks the built image and runs the
   vendor web server, SSH server and boot script under qemu-user in a
   namespace: login flow over HTTP and HTTPS, uploads, key generation, SSH

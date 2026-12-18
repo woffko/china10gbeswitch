@@ -161,17 +161,46 @@ async function showPage(browser, base, spec) {
     stockShow.replace('function show', 'function stockShow').replace('str2var(txt)', 'stockStr2var(txt)') });
 
   const deviceTexts = new Set();
+  const itemNames = new Set();
   for (const program of ['/cgi/get.cgi', '/cgi/set.cgi', '/cgi/login.cgi']) {
-    const binary = (await request(STOCK, program)).toString('latin1');
+    const binary = (await request(STOCK, '/__file' + program)).toString('latin1');
+    check('program file read: ' + program, binary.slice(1, 4), 'ELF');
     for (const m of binary.matchAll(/lang\('[^'()%]*','[^'()%]*'(?:,\[[^\]%]*\])?\)/g)) { deviceTexts.add(m[0]); }
+    /* The programs also put a text together from a category and a name. */
+    for (const m of binary.matchAll(/(?<![A-Za-z0-9_])((?:lbl|err|msg|txt|btn|tit|tip)[A-Z][A-Za-z0-9_]{2,60})\0/g)) { itemNames.add(m[1]); }
   }
   /* Texts that the programs build at run time, and the forms the pages use. */
   ["lang('stp','txtDayHrMinSecArg',[0,2,13,5])", "lang('sys','txtSysUptimeArg',[12,3,45,6])",
     "lang('common','txtArg',[7])", "lang('common','txtArg',[-7])", "lang('lldp','lblWatts',[15,4])",
     "lang('lldp','lblWatts',[4,'A'])", 'lang("login", "errLoginUserInvalid")',
-    "lang('udld', 'lblUdldBiState_4')", "lang( 'common' , 'lblNA' )"].forEach(t => deviceTexts.add(t));
-  check('texts found in the vendor programs', deviceTexts.size >= 20, true);
-  console.log('     ' + deviceTexts.size + ' texts');
+    "lang('udld', 'lblUdldBiState_4')", "lang( 'common' , 'lblNA' )",
+    "lang('diag','lblCopperMismatch')", "lang('diag','lblCopperNormal')"].forEach(t => deviceTexts.add(t));
+  check('texts found in the vendor programs', [deviceTexts.size >= 60, itemNames.size >= 150], [true, true]);
+  console.log('     ' + deviceTexts.size + ' texts, ' + itemNames.size + ' names');
+
+  /* Every name of a text in the programs has an entry in some category of
+   * the table. What is left are names of data fields, not of texts. */
+  const nameless = await page.evaluate(names => {
+    const known = {};
+    Object.keys(_top.defLang).forEach(category => {
+      const items = _top.defLang[category];
+      if (category.indexOf('lang_') === 0 && typeof items === 'object' && items !== null) {
+        Object.keys(items).forEach(item => { known[item] = true; });
+      }
+    });
+    return names.filter(name => !known[name]).sort();
+  }, Array.from(itemNames));
+  check('names in the vendor programs without an entry in the language table', nameless,
+    ['errDisable', 'errDisableStatus', 'errMsgs', 'msgInterval', 'msgTime', 'msgType']);
+  /* The four the vendor tables lack: its pages open a message box and show
+   * "undefined" for them. */
+  const stockTable = (await request(STOCK, '/lang/defLang_en.js')).toString('latin1');
+  check('the vendor table lacks them (control)',
+    ['lblCopperMismatch:', 'lblManual:', 'errInavlidOldPassword:'].map(n => stockTable.indexOf(n)), [-1, -1, -1]);
+  check('texts the vendor tables lacked',
+    await page.evaluate(() => ["lang('diag','lblCopperMismatch')", "lang('lldp','lblAuto')", "lang('lldp','lblManual')",
+      "lang('sys','errInavlidOldPassword')"].map(t => show(t))),
+    ['Impedance Mismatch', 'Auto', 'Manual', 'The old password is not correct.']);
 
   const same = await page.evaluate(texts => {
     const out = { checked: 0, differ: [], noItem: [], oddNames: 0, withArgs: 0, urls: 0 };
@@ -232,8 +261,7 @@ async function showPage(browser, base, spec) {
     return out;
   }, Array.from(deviceTexts));
   check('texts that give another value than in the vendor code', same.differ, []);
-  check('texts of the vendor programs that name no language item (shown as they are now)',
-    same.noItem, ["lang('sys','errInavlidOldPassword')"]);
+  check('texts of the vendor programs that name no language item', same.noItem, []);
   check('language items with a name that is no identifier', same.oddNames, 0);
   check('enough texts compared', [same.checked > 5000, same.withArgs > 20, same.urls > 400], [true, true, true]);
   console.log('     ' + same.checked + ' comparisons, ' + same.withArgs + ' texts with values, ' + same.urls + ' addresses');
