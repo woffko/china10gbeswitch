@@ -1,0 +1,13 @@
+# DRAFT device recipe for target/linux/realtek/image/rtl930x.mk
+define Device/sirivision_sr-st3008
+  SOC := rtl9303
+  UIMAGE_MAGIC := 0x93000000
+  DEVICE_VENDOR := Sirivision
+  DEVICE_MODEL := SR-ST3008
+  DEVICE_ALT0_VENDOR := Abart Pro
+  DEVICE_ALT0_MODEL := ABP-SW10GM08
+  DEVICE_PACKAGES := kmod-phy-realtek rtl826x-firmware
+  IMAGE_SIZE := 13312k
+  $(Device/kernel-lzma)
+endef
+TARGET_DEVICES += sirivision_sr-st3008

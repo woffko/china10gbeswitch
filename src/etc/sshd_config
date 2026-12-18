@@ -1,0 +1,41 @@
+# sshd_config of the hardened image.
+#
+# The vendor sshd (OpenSSH 6.2p2) is started from inetd as "sshd -i" and
+# hands the session to the switch CLI.
+#
+# Changes from the vendor file:
+#   - protocol 2 only; the SSHv1 and DSA host keys are no longer offered;
+#   - an ECDSA host key, made at first start by "swguard boot" (clients
+#     released since 2021 refuse the SHA-1 signatures of the RSA key);
+#   - no TCP, agent, X11 or tunnel forwarding;
+#   - key exchange, cipher and MAC lists without SHA-1, CBC and arcfour;
+#   - a shorter login window.
+#
+# PermitRootLogin and PermitEmptyPasswords are left as shipped: the firmware
+# writes every local account to /etc/passwd with uid 0, and /bin/cli asks
+# for the password itself.
+
+Protocol 2
+HostKey /mnt/ssh/ssh_host_rsa_v2_key
+HostKey /mnt/ssh/ssh_host_ecdsa_key
+
+KexAlgorithms ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256
+Ciphers aes256-ctr,aes192-ctr,aes128-ctr
+MACs hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha2-256,hmac-sha2-512
+
+AllowTcpForwarding no
+AllowAgentForwarding no
+X11Forwarding no
+PermitTunnel no
+GatewayPorts no
+PermitUserEnvironment no
+
+LoginGraceTime 60
+MaxAuthTries 3
+
+PermitRootLogin yes
+StrictModes no
+PubkeyAuthentication yes
+AuthorizedKeysFile /mnt/ssh/authorized_keys
+PasswordAuthentication yes
+PermitEmptyPasswords yes

@@ -1,0 +1,209 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+/*
+ * DRAFT, not booted yet.
+ *
+ * Sirivision SR-ST3008 (PCB "SR-ST3008P V1.2"), also sold as
+ * Abart Pro ABP-SW10GM08. Derived from the Sirivision SR-ST3408F device tree
+ * (same vendor firmware family and flash layout); the four SFP+ ports are
+ * replaced by four more RTL8261BE ports as described by the stock hardware
+ * profile RTL9303_8x8261BE (id 9300029) in firmware 3.5.0.10:
+ *   MAC 0/8/16/20  -> SMI bus 0, PHY addresses 0-3, SerDes 2-5
+ *   MAC 24/25/26/27 -> SMI bus 1, PHY addresses 0-3, SerDes 6-9
+ *   all eight SerDes: same mode byte as ports 1-4 of the SR-ST3408F profile
+ *   (USXGMII, TX polarity inverted)
+ */
+/dts-v1/;
+
+#include "rtl930x.dtsi"
+
+#include <dt-bindings/input/input.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/leds/common.h>
+#include <dt-bindings/phy/phy.h>
+
+/ {
+	compatible = "sirivision,sr-st3008", "realtek,rtl9303-soc";
+	model = "Sirivision SR-ST3008";
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x00000000 0x10000000>, /* first 256 MiB */
+		      <0x20000000 0x10000000>; /* remaining 256 MiB */
+	};
+
+	chosen {
+		/*
+		 * To check on the first RAM boot: the SR-S5G3008 (same loader
+		 * 3.6.11.55242) hangs after a SoC reset and needs
+		 * "reboot=warm" plus realtek,reset-mode = "cpu" on watchdog0.
+		 */
+		stdout-path = "serial0:115200n8";
+	};
+
+	aliases {
+		led-boot = &led_sys;
+		led-failsafe = &led_sys;
+		led-running = &led_sys;
+		led-upgrade = &led_sys;
+
+		label-mac-device = &ethernet0;
+	};
+
+	/* Reset button and system LED: taken from the sibling boards, the stock
+	 * firmware uses one GPIO table for the whole family. Not verified here. */
+	keys {
+		compatible = "gpio-keys";
+
+		button-reset {
+			label = "reset";
+			gpios = <&gpio0 12 GPIO_ACTIVE_LOW>;
+			linux,code = <KEY_RESTART>;
+		};
+	};
+
+	leds {
+		compatible = "gpio-leds";
+
+		led_sys: led-0 {
+			gpios = <&gpio0 0 GPIO_ACTIVE_HIGH>;
+			color = <LED_COLOR_ID_GREEN>;
+			function = LED_FUNCTION_STATUS;
+		};
+	};
+
+	/* Port LED wiring copied from the RJ45 ports of the SR-ST3408F. Not verified. */
+	led_set {
+		compatible = "realtek,rtl9300-leds";
+		active-low;
+
+		led_set0 = <
+			(RTL93XX_LED_SET_10G | RTL93XX_LED_SET_LINK)
+			(RTL93XX_LED_SET_10G | RTL93XX_LED_SET_5G | RTL93XX_LED_SET_2P5G |
+			 RTL93XX_LED_SET_1G | RTL93XX_LED_SET_100M | RTL93XX_LED_SET_10M |
+			 RTL93XX_LED_SET_LINK | RTL93XX_LED_SET_ACT)
+		>;
+	};
+};
+
+&spi0 {
+	status = "okay";
+
+	flash@0 {
+		compatible = "jedec,spi-nor";
+		reg = <0>;
+		spi-max-frequency = <10000000>;
+
+		/*
+		 * Stock kernel layout table (same offsets for every flash size):
+		 * LOADER 0x0+0xe0000, BDINFO 0xe0000+0x10000, SYSINFO 0xf0000+0x10000,
+		 * JFFS2 CFG 0x100000+0x100000, JFFS2 LOG 0x200000+0x100000,
+		 * RUNTIME 0x300000 to the end (0xd00000 on 16 MiB). Flash size of
+		 * this board is not known yet; 0xd00000 fits 16 MiB and larger.
+		 */
+		partitions {
+			compatible = "fixed-partitions";
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			partition@0 {
+				label = "u-boot";
+				reg = <0x0 0xe0000>;
+				read-only;
+			};
+
+			partition@e0000 {
+				label = "u-boot-env";
+				reg = <0xe0000 0x10000>;
+
+				nvmem-layout {
+					compatible = "u-boot,env";
+
+					macaddr_ubootenv_ethaddr: ethaddr {
+						#nvmem-cell-cells = <1>;
+					};
+				};
+			};
+
+			partition@f0000 {
+				label = "u-boot-env2";
+				reg = <0xf0000 0x10000>;
+				read-only;
+			};
+
+			partition@100000 {
+				label = "jffs";
+				reg = <0x100000 0x100000>;
+			};
+
+			partition@200000 {
+				label = "jffs2";
+				reg = <0x200000 0x100000>;
+			};
+
+			partition@300000 {
+				label = "firmware";
+				reg = <0x300000 0xd00000>;
+				compatible = "openwrt,uimage", "denx,uimage";
+				openwrt,ih-magic = <0x93000000>;
+			};
+		};
+	};
+};
+
+/* SerDes for the 10G PHYs have TX polarity inverted (stock profile, all eight) */
+&serdes2 { tx-polarity = <PHY_POL_INVERT>; };
+&serdes3 { tx-polarity = <PHY_POL_INVERT>; };
+&serdes4 { tx-polarity = <PHY_POL_INVERT>; };
+&serdes5 { tx-polarity = <PHY_POL_INVERT>; };
+&serdes6 { tx-polarity = <PHY_POL_INVERT>; };
+&serdes7 { tx-polarity = <PHY_POL_INVERT>; };
+&serdes8 { tx-polarity = <PHY_POL_INVERT>; };
+&serdes9 { tx-polarity = <PHY_POL_INVERT>; };
+
+/* RTL8261BE PHYs */
+&mdio_bus0 {
+	PHY_C45(0, 0)
+	PHY_C45(8, 1)
+	PHY_C45(16, 2)
+	PHY_C45(20, 3)
+};
+
+&mdio_bus1 {
+	PHY_C45(24, 0)
+	PHY_C45(25, 1)
+	PHY_C45(26, 2)
+	PHY_C45(27, 3)
+};
+
+&ethernet0 {
+	nvmem-cells = <&macaddr_ubootenv_ethaddr 0>;
+	nvmem-cell-names = "mac-address";
+};
+
+&switch0 {
+	ethernet-ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		SWITCH_PORT_LED(0,  1, 2, 0, 0, usxgmii)
+		SWITCH_PORT_LED(8,  2, 3, 0, 0, usxgmii)
+		SWITCH_PORT_LED(16, 3, 4, 0, 0, usxgmii)
+		SWITCH_PORT_LED(20, 4, 5, 0, 0, usxgmii)
+		SWITCH_PORT_LED(24, 5, 6, 0, 0, usxgmii)
+		SWITCH_PORT_LED(25, 6, 7, 0, 0, usxgmii)
+		SWITCH_PORT_LED(26, 7, 8, 0, 0, usxgmii)
+		SWITCH_PORT_LED(27, 8, 9, 0, 0, usxgmii)
+
+		/* CPU port */
+		port@28 {
+			ethernet = <&ethernet0>;
+			reg = <28>;
+			phy-mode = "internal";
+
+			fixed-link {
+				speed = <1000>;
+				full-duplex;
+			};
+		};
+	};
+};

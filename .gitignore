@@ -1,0 +1,13 @@
+# Everything is local unless it is listed here: the working tree also holds
+# vendor firmware, built images with their passwords, console logs and
+# decompiler output, none of which may be published.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/src/
+!/tools/
+!/tests/
+!/openwrt/
+__pycache__/
+*.pyc
