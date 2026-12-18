@@ -51,8 +51,8 @@ unpacks both images on its own and lists every difference.
 | h3 | 2026-12-16 | Save and Logout of the top bar (the pages send them as GET) | flash |
 | h4 | 2026-12-17 | 5G, master/slave, offers per port | flash |
 | h5 | 2026-12-17 | temperatures | flash; this image went to the second review |
-| h6 | 2026-12-18 | fixes after the second review, reproducible build | flash, running |
-| h7 | 2026-12-18 | four language entries the vendor tables lack (cable test result, two LLDP-MED texts, a password error) | built and tested, not flashed |
+| h6 | 2026-12-18 | fixes after the second review, reproducible build | flash |
+| h7 | 2026-12-18 | four language entries the vendor tables lack (cable test result, two LLDP-MED texts, a password error) | flash, running |
 
 ## Build
 
@@ -122,7 +122,8 @@ the loader, YMODEM); `tools/ro/` has helpers that can only read.
 - For a running unit, reading only: `tests/live_check.sh` (35 checks),
   `tests/live_session_timeout.sh`, `tests/web/live_look.js`,
   `tests/web/live_walk.js` (opens every menu page once in a browser that
-  drops every request other than a GET).
+  drops every request other than a GET), `tests/web/live_texts.js` (the
+  language entries added in h7).
 
 ## Things to know
 
@@ -145,5 +146,6 @@ the loader, YMODEM); `tools/ro/` has helpers that can only read.
 ## Not checked on hardware
 
 An accepted configuration upload, a factory reset, a start from power off
-with h6, the loader's own TFTP upgrade, SSH and SNMP switched on (both are
+with h6 or h7, a cable test that ends in "impedance mismatch" under h7, the
+loader's own TFTP upgrade, SSH and SNMP switched on (both are
 off on the unit), any other unit or model.

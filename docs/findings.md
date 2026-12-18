@@ -3,7 +3,8 @@
 Stock firmware 3.5.0.10 (2024-07-31) of the RTL9303 + 8x RTL8261BE board.
 "Live" means seen on the running unit, "code" means read in the decompiled
 code only, "emulation" means shown with the vendor programs under
-qemu-user. The last column says what the hardened image h6 does about it.
+qemu-user. The last column says what the hardened image h6 does about it;
+h7 differs from h6 only in four language entries.
 
 ## Stock firmware
 

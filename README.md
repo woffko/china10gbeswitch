@@ -26,10 +26,9 @@ additions.*
    filter in front of the vendor CGI programs (`src/swguard.c`, C89, static,
    about 119 kB), a stricter SSH configuration, own TLS and SSH keys made on
    the unit, own service passwords, HTTPS only, and without telnet. The
-   kernel and the vendor programs stay as they are. Six versions (h1 to h6)
-   ran on the unit: h1 from RAM over the serial console, h2 to h6 from
-   flash. h7, a display fix, is built and tested but not flashed
-   ([docs/hardened-image.md](docs/hardened-image.md)).
+   kernel and the vendor programs stay as they are. Seven versions (h1 to
+   h7) ran on the unit: h1 from RAM over the serial console, h2 to h7 from
+   flash ([docs/hardened-image.md](docs/hardened-image.md)).
 3. **Port features the vendor interface lacks**: 5G in the speed list,
    master/slave choice and the offered speeds per port (this fixed a link
    that came up at 1G only against an Intel X710), PHY temperatures and the
@@ -56,9 +55,9 @@ Everything here was run on **one unit**:
 | Stock firmware | 3.5.0.10 of 2024-07-31, "RTK_TURNKEY GS9303-8", board profile `RTL9303_8x8261BE` (id 9300029) |
 | Stock image | 11333613 bytes, SHA-256 `2309698fb6ea3fdefe22406456d65e3a7777e5bfb71fc238ff59b6df94e63d96` |
 
-On this unit: images h1 to h6 (h1 from RAM, h2 to h6 from flash), the
+On this unit: images h1 to h7 (h1 from RAM, h2 to h7 from flash), the
 flash through the web upgrade page, the serial console procedures, all
-port features, all eight ports at 10G. h6 has been running since
+port features, all eight ports at 10G. h7 has been running since
 2026-12-18.
 
 ### Expected to work as it is (not tested)
