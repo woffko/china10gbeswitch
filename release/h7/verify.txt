@@ -1,0 +1,98 @@
+vendor image: 11333613 bytes, time stamp 1722443653, checks all pass
+rebuilt image: 11131749 bytes, time stamp 1797614420, checks all pass
+header fields other than CRC, time and size: same
+kernel outside the initramfs slot: identical (13719248 bytes)
+initramfs entries (mode, owner, device, content): 30 differences
+  removed  bin/arpaname
+  removed  bin/bind9-config
+  removed  bin/ddns-confgen
+  removed  bin/delv
+  removed  bin/dnssec-dsfromkey
+  removed  bin/dnssec-importkey
+  removed  bin/dnssec-keyfromlabel
+  removed  bin/dnssec-keygen
+  removed  bin/dnssec-revoke
+  removed  bin/dnssec-settime
+  removed  bin/dnssec-signzone
+  removed  bin/dnssec-verify
+  removed  bin/genrandom
+  removed  bin/isc-config.sh
+  removed  bin/isc-hmac-fixup
+  removed  bin/mdig
+  removed  bin/named-checkconf
+  removed  bin/named-checkzone
+  removed  bin/named-journalprint
+  removed  bin/named-rrchecker
+  removed  bin/nsec3hash
+  removed  bin/nslookup
+  removed  bin/nsupdate
+  removed  bin/rndc-confgen
+  added    bin/swguard  (41471 1005 1005 0 0 5310653b80db14f2)
+  removed  bin/telnetd
+  changed  etc/boa.conf  (33204 1005 1005 0 0 8bf5cd298d02ac1a -> 33204 1005 1005 0 0 a2ac16b259f02294)
+  changed  etc/boa_webauth.conf  (33204 1005 1005 0 0 319448929614fb49 -> 33204 1005 1005 0 0 5b92e63a485c951f)
+  changed  etc/rc  (33261 1005 1005 0 0 37f3aa309d453a7e -> 33261 1005 1005 0 0 bd773616aab2821c)
+  changed  etc/sshd_config  (33204 1005 1005 0 0 428539de22605469 -> 33204 1005 1005 0 0 9460905c3cb5e507)
+sqfs.img: 6537216 -> 6336512 bytes; file system parameters same
+sqfs.img contents (type, mode, size, content): 57 differences
+  removed  bin/arpaname
+  removed  bin/bind9-config
+  removed  bin/ddns-confgen
+  removed  bin/delv
+  removed  bin/dnssec-dsfromkey
+  removed  bin/dnssec-importkey
+  removed  bin/dnssec-keyfromlabel
+  removed  bin/dnssec-keygen
+  removed  bin/dnssec-revoke
+  removed  bin/dnssec-settime
+  removed  bin/dnssec-signzone
+  removed  bin/dnssec-verify
+  removed  bin/genrandom
+  removed  bin/isc-config.sh
+  removed  bin/isc-hmac-fixup
+  removed  bin/mdig
+  removed  bin/named-checkconf
+  removed  bin/named-checkzone
+  removed  bin/named-journalprint
+  removed  bin/named-rrchecker
+  removed  bin/nsec3hash
+  removed  bin/nslookup
+  removed  bin/nsupdate
+  removed  bin/rndc-confgen
+  added    bin/swguard  (file 755 118820 a196b3b11929a248)
+  removed  bin/telnetd
+  added    home/cgi.real  (dir 755)
+  added    home/cgi.real/get.cgi  (file 775 435832 f1a000168dc2690f)
+  added    home/cgi.real/httprestorecfg.cgi  (file 775 7048 dc2369aadc8a5c18)
+  added    home/cgi.real/httpupload.cgi  (file 775 6980 216e04356d291bf3)
+  added    home/cgi.real/httpuploadbakcfg.cgi  (file 775 7064 dd120751a706af14)
+  added    home/cgi.real/httpuploadruncfg.cgi  (file 775 6848 c03c8a616186949d)
+  added    home/cgi.real/login.cgi  (file 775 7828 0f2b9b5078ed1ad2)
+  added    home/cgi.real/set.cgi  (file 775 244388 65c7a160e904e102)
+  changed  home/web/cgi-bin/httpupload.cgi  (file 775 6980 216e04356d291bf3 -> file 755 118820 a196b3b11929a248)
+  changed  home/web/cgi/get.cgi  (file 775 435832 f1a000168dc2690f -> file 755 118820 a196b3b11929a248)
+  changed  home/web/cgi/httprestorecfg.cgi  (file 775 7048 dc2369aadc8a5c18 -> file 755 118820 a196b3b11929a248)
+  changed  home/web/cgi/httpuploadbakcfg.cgi  (file 775 7064 dd120751a706af14 -> file 755 118820 a196b3b11929a248)
+  changed  home/web/cgi/httpuploadruncfg.cgi  (file 775 6848 c03c8a616186949d -> file 755 118820 a196b3b11929a248)
+  changed  home/web/cgi/login.cgi  (file 775 7828 0f2b9b5078ed1ad2 -> file 755 118820 a196b3b11929a248)
+  changed  home/web/cgi/set.cgi  (file 775 244388 65c7a160e904e102 -> file 755 118820 a196b3b11929a248)
+  changed  home/web/home.html  (file 775 10241 ea99fe08cade00e1 -> file 775 10244 109e343502b6b862)
+  changed  home/web/html/diag_udld_neighbor.html  (file 664 2859 6bac9451d0b84c80 -> file 664 2859 956ba3df6b41648c)
+  changed  home/web/html/discovery_lldp_neighborDetail.html  (file 664 15853 8b71953534d52e2f -> file 664 15853 2e866221f6fa8214)
+  changed  home/web/html/discovery_lldp_neighborInfo.html  (file 664 3462 f834bad22f475219 -> file 664 3462 92b46f7df97b62be)
+  changed  home/web/html/network_dnsHosts.html  (file 664 3404 7f21073b0a7a6eed -> file 664 3404 2d992bd288776442)
+  changed  home/web/html/port_port.html  (file 775 3775 6771292cb0a1ce2e -> file 775 4298 8fa476a86f3101a3)
+  changed  home/web/html/port_portEdit.html  (file 775 4509 6431790eaacc5b08 -> file 775 5872 45b83959eb96c26d)
+  changed  home/web/html/status_syslog.html  (file 664 2968 6ca08d320cbad388 -> file 664 2968 b936f175078a647d)
+  changed  home/web/js/login.js  (file 775 1373 153bafee6386bc54 -> file 775 5404 4dd4338e824658f0)
+  changed  home/web/js/styling.js  (file 775 67734 e0e6d74643ca67f0 -> file 775 67734 4296626ec3c38a68)
+  added    home/web/js/swg_phy.js  (file 644 10272 9b6560a77a3e221b)
+  changed  home/web/js/utility.js  (file 775 53631 fee88a21200776c9 -> file 775 57255 bdbfd9609d12b5dd)
+  changed  home/web/lang/defLang_cn.js  (file 775 79464 177cb4d5b6fe025e -> file 775 79594 39ab8dd4a09f396b)
+  changed  home/web/lang/defLang_en.js  (file 775 81893 4639ea9c1c25dce6 -> file 775 82035 370a71895846d75f)
+  changed  home/web/login.html  (file 775 9345 fe66bd341760bbe8 -> file 775 9353 84796678d39b30c7)
+  changed  lib/libsal.so.0.0  (file 775 758468 9e59e747be14f154 -> file 775 758468 4a4f92da91ee59ca)
+modsqfs.img: 2052096 -> 2052096 bytes; file system parameters same
+modsqfs.img contents (type, mode, size, content): 1 differences
+  changed  lib/modules/3.18.24/extra/defdb.ko  (file 664 17036 609415d33b6776d9 -> file 664 17640 2675a8850a498e08)
+RESULT: structure checks pass

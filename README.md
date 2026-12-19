@@ -6,8 +6,18 @@ Realtek "turnkey" firmware 3.5.0.10 (the board is the Sirivision SR-ST3008,
 sold under several brand names).
 
 The repository holds our own sources, tools, tests and notes. It holds no
-vendor firmware, no built images and no passwords of any unit: an image is
-built locally from a stock image you supply.
+vendor firmware and no passwords of any unit. A ready-made image is in
+[Releases](https://github.com/woffko/china10gbeswitch/releases); read the
+warning under [Ready-made image](#ready-made-image) first. An image with
+passwords of your own is built locally from a stock image you supply.
+
+> **Tested on one switch only.** Everything ran on a single unit sold as
+> Abart Pro ABP-SW10GM08 (board Sirivision SR-ST3008). That unit runs builds
+> with its own passwords; the published file is the same build with other
+> passwords and has **not run on a device itself**. No other unit and no
+> other model has run any of this. A bad flash is recovered only over the
+> serial console. Not a product of Realtek, Sirivision or any seller, and
+> without any warranty.
 
 ![Port Setting page of the hardened image](docs/img/port-setting.png)
 
@@ -124,6 +134,38 @@ and the board tables inside the stock firmware.
 - Make a firmware backup in the web interface and compare its SHA-256 with
   the value above.
 
+## Ready-made image
+
+`sr-st3008-3.5.0.10-h7.bin` in
+[Releases](https://github.com/woffko/china10gbeswitch/releases) is image h7
+built from this repository for a stock image with the SHA-256 above. It is
+for the board in the table under [Tested](#tested) and for nothing else.
+
+- **What ran where.** The one tested unit ran h1 to h7 built with passwords
+  that are not published. The published file was built with other
+  passwords. Unpacked side by side, the two images hold the same 911 files
+  and links; one differs, the defaults module `defdb.ko`, in 36 bytes: the
+  three password strings. The published file ran in the emulation suite of
+  `tests/emu/` with the same results as the image of the unit. It has not
+  run on a device.
+- **Its passwords are public.** `passwords.txt` next to the image holds
+  them: the password of the account `admin` after a factory reset, the
+  console password recovery and the hidden debug mode of the console. A
+  saved configuration that lists the admin account keeps its own password.
+  After a factory reset, set a new admin password at once. The two console
+  passwords cannot be changed on the unit: with this image, as with the
+  stock firmware, whoever reaches the serial console has the switch.
+- **Passwords of your own** need your own build, which is the one command
+  under [Quick start](#quick-start).
+- HTTP is off in this image, the web interface answers on HTTPS only, and
+  telnet is gone. Check that you can reach `https://` on the management
+  address before you count on it, and have the serial console at hand.
+
+Compare the SHA-256 of the download with `release/h7/SHA256SUMS`, then
+follow "Trying and flashing" in
+[docs/hardened-image.md](docs/hardened-image.md): from RAM first, then to
+flash.
+
 ## Quick start
 
     export STAGING_DIR=<OpenWrt SDK>/staging_dir
@@ -149,6 +191,9 @@ in [docs/hardened-image.md](docs/hardened-image.md).
   emulation of the vendor web server and SSH server with the built image,
   read-only checks for a running unit.
 - `docs/` - findings, the hardened image, hardware notes.
+- `release/h7/` - records of the published image: build manifest, the
+  verifier's list of every difference from the stock image, check sums and
+  its (public) passwords.
 - `openwrt/` - draft device tree and image recipe.
 
 ## Limits

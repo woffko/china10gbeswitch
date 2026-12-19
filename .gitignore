@@ -1,6 +1,8 @@
 # Everything is local unless it is listed here: the working tree also holds
-# vendor firmware, built images with their passwords, console logs and
-# decompiler output, none of which may be published.
+# vendor firmware, built images with the passwords of a unit, console logs
+# and decompiler output, none of which may be published. release/ holds the
+# records of the one image built for publication, with passwords that are
+# public on purpose.
 /*
 !/.gitignore
 !/README.md
@@ -9,5 +11,6 @@
 !/tools/
 !/tests/
 !/openwrt/
+!/release/
 __pycache__/
 *.pyc

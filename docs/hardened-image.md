@@ -74,6 +74,29 @@ the command tables of the CGI programs, the slots of the defaults module)
 and stops on a difference, so it works on the stock image named in the
 README and refuses others.
 
+## The published build
+
+The image in Releases, `sr-st3008-3.5.0.10-h7.bin` (11131749 bytes), is h7
+built with `--time 1797614420` and the passwords of
+`release/h7/passwords.txt`. To get the same bytes, copy that file to
+`build/secrets.txt` before the build. `release/h7/manifest.txt` is the
+build's own record, `release/h7/verify.txt` the output of
+`tools/verify_hardened.py` for it.
+
+The unit of this project runs h7 built with the same time stamp and other
+passwords. The two images were unpacked and compared: the kernel outside
+the initramfs is the same but for the length field of the archive, both
+hold the same 911 files and links, the verifier lists the same differences
+from the stock image for both, and one file differs between them:
+`defdb.ko`, in 36 bytes inside the three password strings. The emulation
+suite (`tests/emu/run.sh`) gives the same output for both apart from
+random values (cookies, form boundaries, ports, times). The published
+image has not run on a device.
+
+Its three passwords are public, so treat them as the stock firmware's
+well-known ones: change the admin password after a factory reset, and
+count the serial console as full access.
+
 ## Trying and flashing
 
 Serial console: RJ45, Cisco pinout, 115200 8N1.

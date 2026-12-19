@@ -1,0 +1,55 @@
+system-firmware-hardened.bin
+built from the vendor image sha256 2309698fb6ea3fdefe22406456d65e3a7777e5bfb71fc238ff59b6df94e63d96
+build time stamp 1797614420, version tag 3.5.0.10-h7, HTTP by default off
+size 11131749 bytes, sha256 111860d002ee5015f21db15977d9dd5c0e943813e0226296738be7629df8f8d0
+
+swguard: 118820 bytes, sha256 a196b3b11929a24898d3f12e5ce6d31a5398c0149f3e361eb30049680137ca6e
+swguard: STOCK_GET_COMMANDS holds the 253 commands of /home/web/cgi/get.cgi
+swguard: STOCK_SET_COMMANDS holds the 250 commands of /home/web/cgi/set.cgi
+sqfs: /home/web/cgi/get.cgi -> /home/cgi.real/get.cgi, swguard in its place
+sqfs: /home/web/cgi/set.cgi -> /home/cgi.real/set.cgi, swguard in its place
+sqfs: /home/web/cgi/login.cgi -> /home/cgi.real/login.cgi, swguard in its place
+sqfs: /home/web/cgi/httprestorecfg.cgi -> /home/cgi.real/httprestorecfg.cgi, swguard in its place
+sqfs: /home/web/cgi/httpuploadbakcfg.cgi -> /home/cgi.real/httpuploadbakcfg.cgi, swguard in its place
+sqfs: /home/web/cgi/httpuploadruncfg.cgi -> /home/cgi.real/httpuploadruncfg.cgi, swguard in its place
+sqfs: /home/web/cgi-bin/httpupload.cgi -> /home/cgi.real/httpupload.cgi, swguard in its place
+sqfs: /bin/swguard added
+sqfs: /home/web/js/swg_phy.js added
+sqfs: /home/web/html/port_port.html: PHY options, 6 edits
+sqfs: /home/web/html/port_portEdit.html: PHY options, 6 edits
+sqfs: /home/web/home.html: new file version, 1 edits
+sqfs: /home/web/js/login.js: str2var() without eval(), 1 edits
+sqfs: /home/web/js/styling.js: the Enter key calls the page function without eval(), 1 edits
+sqfs: /home/web/js/utility.js: str2var() and show() without eval(), 2 edits
+sqfs: /home/web/lang/defLang_cn.js: four texts the programs name and the table lacked, 3 edits
+sqfs: /home/web/lang/defLang_en.js: four texts the programs name and the table lacked, 3 edits
+sqfs: /home/web/login.html: no password kept in a cookie, 4 edits
+sqfs: /home/web/html/discovery_lldp_neighborInfo.html: 6 values from outside are printed as text
+sqfs: /home/web/html/discovery_lldp_neighborDetail.html: 19 values from outside are printed as text
+sqfs: /home/web/html/diag_udld_neighbor.html: 6 values from outside are printed as text
+sqfs: /home/web/html/network_dnsHosts.html: 7 values from outside are printed as text
+sqfs: /home/web/html/status_syslog.html: 4 values from outside are printed as text
+sqfs: 25 programs removed from /bin (1082782 bytes): arpaname bind9-config ddns-confgen delv dnssec-dsfromkey dnssec-importkey dnssec-keyfromlabel dnssec-keygen dnssec-revoke dnssec-settime dnssec-signzone dnssec-verify genrandom isc-config.sh isc-hmac-fixup mdig named-checkconf named-checkzone named-journalprint named-rrchecker nsec3hash nslookup nsupdate rndc-confgen telnetd
+sqfs: /lib/libsal.so.0.0: inetd is stopped with SIGKILL
+sqfs: 6 changed directories carry the build time
+defdb.ko: index 0x24: recovery password replaced
+defdb.ko: index 0x25: debug password replaced
+defdb.ko: version: 3.5.0.10-h7
+defdb.ko: index 0x26: remote debug 0
+defdb.ko: index 0xcb: HTTP 0
+defdb.ko: index 0xcc: HTTPS 1
+defdb.ko: index 0xc7: own string at section offset 0x24c
+sqfs.img: 6537216 -> 6336512 bytes
+modsqfs.img: 2052096 -> 2052096 bytes
+etc/boa.conf: per-user directory /tmp -> nouserdir
+etc/boa_webauth.conf: per-user directory /tmp -> nouserdir
+etc/rc: runs 'swguard boot' before initd and 'swguard phy &' after it
+etc/sshd_config: replaced by src/etc/sshd_config
+initramfs: 25 links removed from /bin
+initramfs: link /bin/swguard -> /sqfs/bin/swguard added
+
+repack.py:
+cpio    12375040 -> 12168704 bytes
+gzip    9937281 -> 9737535 bytes, slot spare 199746
+image   11131749 bytes, partition spare 2499739
+wrote   system-firmware-hardened.bin
